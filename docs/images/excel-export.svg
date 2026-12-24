@@ -1,0 +1,59 @@
+<svg viewBox="0 0 900 480" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="900" height="480" rx="12" fill="#0d1117" stroke="#30363d"/>
+  <rect width="900" height="40" rx="12" fill="#161b22"/>
+  <circle cx="24" cy="20" r="6" fill="#ef4444"/>
+  <circle cx="46" cy="20" r="6" fill="#f59e0b"/>
+  <circle cx="68" cy="20" r="6" fill="#22c55e"/>
+  <text x="450" y="25" text-anchor="middle" font-size="13" fill="#8b949e">GET /api/scanners/{id}/export/excel</text>
+
+  <text x="30" y="70" font-size="18" font-weight="700" fill="#f9fafb">Export Scan Results to Excel</text>
+  <text x="30" y="92" font-size="12" fill="#8b949e">scanner-results_oversold-momentum-reversal_2026-08-19.xlsx</text>
+
+  <!-- spreadsheet mock -->
+  <rect x="30" y="120" width="500" height="300" rx="6" fill="#ffffff"/>
+  <!-- header row -->
+  <rect x="30" y="120" width="500" height="30" fill="#1f6f3f"/>
+  <text x="45" y="140" font-size="11" fill="#ffffff" font-weight="700">SYMBOL</text>
+  <text x="145" y="140" font-size="11" fill="#ffffff" font-weight="700">EXCHANGE</text>
+  <text x="260" y="140" font-size="11" fill="#ffffff" font-weight="700">CLOSE</text>
+  <text x="345" y="140" font-size="11" fill="#ffffff" font-weight="700">RSI(14)</text>
+  <text x="430" y="140" font-size="11" fill="#ffffff" font-weight="700">EMA(50)</text>
+
+  <!-- rows -->
+  <g font-size="11" fill="#111827">
+    <rect x="30" y="150" width="500" height="24" fill="#f3f4f6"/>
+    <text x="45" y="166">RELIANCE</text><text x="145" y="166">NSE</text><text x="260" y="166">2934.50</text><text x="345" y="166">36.2</text><text x="430" y="166">2890.10</text>
+
+    <rect x="30" y="174" width="500" height="24" fill="#ffffff"/>
+    <text x="45" y="190">TCS</text><text x="145" y="190">NSE</text><text x="260" y="190">3812.00</text><text x="345" y="190">31.8</text><text x="430" y="190">3755.40</text>
+
+    <rect x="30" y="198" width="500" height="24" fill="#f3f4f6"/>
+    <text x="45" y="214">HDFCBANK</text><text x="145" y="214">NSE</text><text x="260" y="214">1642.30</text><text x="345" y="214">38.5</text><text x="430" y="214">1610.75</text>
+
+    <rect x="30" y="222" width="500" height="24" fill="#ffffff"/>
+    <text x="45" y="238">INFY</text><text x="145" y="238">NSE</text><text x="260" y="238">1489.90</text><text x="345" y="238">28.4</text><text x="430" y="238">1460.20</text>
+
+    <rect x="30" y="246" width="500" height="24" fill="#f3f4f6"/>
+    <text x="45" y="262">ICICIBANK</text><text x="145" y="262">NSE</text><text x="260" y="262">1178.65</text><text x="345" y="262">39.1</text><text x="430" y="262">1150.90</text>
+
+    <rect x="30" y="270" width="500" height="24" fill="#ffffff"/>
+    <text x="45" y="286">SBIN</text><text x="145" y="286">NSE</text><text x="260" y="286">812.40</text><text x="345" y="286">33.7</text><text x="430" y="286">795.60</text>
+  </g>
+  <g stroke="#e5e7eb">
+    <line x1="130" y1="120" x2="130" y2="420"/>
+    <line x1="245" y1="120" x2="245" y2="420"/>
+    <line x1="330" y1="120" x2="330" y2="420"/>
+    <line x1="415" y1="120" x2="415" y2="420"/>
+  </g>
+
+  <!-- right side: export panel -->
+  <rect x="560" y="150" width="310" height="180" rx="10" fill="#161b22" stroke="#30363d"/>
+  <text x="715" y="180" text-anchor="middle" font-size="14" fill="#f9fafb" font-weight="700">Ready to export</text>
+  <text x="715" y="202" text-anchor="middle" font-size="12" fill="#8b949e">8 matched symbols</text>
+  <text x="715" y="220" text-anchor="middle" font-size="12" fill="#8b949e">Format: .xlsx (Apache POI)</text>
+
+  <rect x="610" y="250" width="210" height="42" rx="8" fill="#1f6f3f"/>
+  <text x="715" y="277" text-anchor="middle" font-size="13" fill="#ffffff" font-weight="600">⬇ Download Excel File</text>
+
+  <text x="715" y="345" text-anchor="middle" font-size="27" fill="#1f6f3f" font-weight="700">📊</text>
+</svg>

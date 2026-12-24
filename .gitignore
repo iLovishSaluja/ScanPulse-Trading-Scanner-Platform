@@ -1,0 +1,27 @@
+# Compressed files and archives
+*.zip
+*.tar.gz
+*.rar
+
+# Maven build outputs
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!target/classes/archetype-resources/META-INF/maven/archetype.xml
+
+# IDE Configuration Files
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+
+# Environment & Secret variables
+*.env
+*.properties
+!src/main/resources/application.properties
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
