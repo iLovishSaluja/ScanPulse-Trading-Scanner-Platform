@@ -249,8 +249,7 @@ public class AngelApiClient {
 
 		try {
 
-			ResponseEntity<Map> response = restTemplate.exchange(AngelApiConstants.CANDLE_API, HttpMethod.POST, entity,
-					Map.class);
+			ResponseEntity<Map> response = sendCandleRequest(entity);
 
 			return mapCandleResponse(response.getBody());
 
@@ -273,8 +272,7 @@ public class AngelApiClient {
 
 				HttpEntity<AngelCandleRequestDto> retryEntity = new HttpEntity<>(request, buildHeaders());
 
-				ResponseEntity<Map> retry = restTemplate.exchange(AngelApiConstants.CANDLE_API, HttpMethod.POST,
-						retryEntity, Map.class);
+				ResponseEntity<Map> retry = sendCandleRequest(retryEntity);
 
 				return mapCandleResponse(retry.getBody());
 			}
@@ -305,8 +303,7 @@ public class AngelApiClient {
 
 				HttpEntity<AngelCandleRequestDto> retryEntity = new HttpEntity<>(request, buildHeaders());
 
-				ResponseEntity<Map> retry = restTemplate.exchange(AngelApiConstants.CANDLE_API, HttpMethod.POST,
-						retryEntity, Map.class);
+				ResponseEntity<Map> retry = sendCandleRequest(retryEntity);
 
 				return mapCandleResponse(retry.getBody());
 			}
@@ -328,8 +325,7 @@ public class AngelApiClient {
 
 				HttpEntity<AngelCandleRequestDto> retryEntity = new HttpEntity<>(request, buildHeaders());
 
-				ResponseEntity<Map> retry = restTemplate.exchange(AngelApiConstants.CANDLE_API, HttpMethod.POST,
-						retryEntity, Map.class);
+				ResponseEntity<Map> retry = sendCandleRequest(retryEntity);
 
 				return mapCandleResponse(retry.getBody());
 			}
@@ -341,6 +337,49 @@ public class AngelApiClient {
 			log.error("Unexpected error while fetching candles | request={}", request, e);
 
 			throw new BrokerApiException("Unexpected Angel candle API error.");
+		}
+	}
+
+	// Angel One rejects fast requests with 403, so keep a gap between candle calls
+	private static final long CANDLE_GAP_MS = 1100;
+	private static final int MAX_CANDLE_ATTEMPTS = 5;
+
+	private long lastCandleCall;
+
+	private synchronized ResponseEntity<Map> sendCandleRequest(HttpEntity<AngelCandleRequestDto> entity) {
+
+		for (int attempt = 1;; attempt++) {
+
+			pause(lastCandleCall + CANDLE_GAP_MS - System.currentTimeMillis());
+			lastCandleCall = System.currentTimeMillis();
+
+			try {
+				return restTemplate.exchange(AngelApiConstants.CANDLE_API, HttpMethod.POST, entity, Map.class);
+			} catch (HttpClientErrorException ex) {
+
+				boolean rateLimited = ex.getResponseBodyAsString().contains("exceeding access rate");
+
+				if (!rateLimited || attempt >= MAX_CANDLE_ATTEMPTS) {
+					throw ex;
+				}
+
+				log.warn("Angel rate limit, retrying. attempt={}", attempt);
+				pause(attempt * 2000L);
+			}
+		}
+	}
+
+	private void pause(long millis) {
+
+		if (millis <= 0) {
+			return;
+		}
+
+		try {
+			Thread.sleep(millis);
+		} catch (InterruptedException ex) {
+			Thread.currentThread().interrupt();
+			throw new BrokerApiException("Interrupted while waiting for Angel API rate limit.");
 		}
 	}
 
