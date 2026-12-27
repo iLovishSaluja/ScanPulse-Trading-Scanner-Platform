@@ -34,12 +34,13 @@ public class SecurityConfig {
 		http.csrf(csrf -> csrf.disable())
 
 				.cors(Customizer.withDefaults())
-				.authorizeHttpRequests(auth -> auth.requestMatchers("/auth/**", "/oauth2/**", "/login/**").permitAll()
+				.authorizeHttpRequests(auth -> auth.requestMatchers("/health").permitAll()
+						.requestMatchers("/auth/**", "/oauth2/**", "/login/**").permitAll()
 						// Admin-only actions: set ADMIN_LOCKED=false only on your own laptop
 						.requestMatchers("/users/**", "/admin/**", "/stocks/addStock", "/stocks/deleteStock/**")
 						.access((a, c) -> new org.springframework.security.authorization.AuthorizationDecision(
-								!adminLocked && a.get().isAuthenticated()
-										&& !(a.get() instanceof org.springframework.security.authentication.AnonymousAuthenticationToken)))
+								!adminLocked && a.get().isAuthenticated() && !(a
+										.get() instanceof org.springframework.security.authentication.AnonymousAuthenticationToken)))
 						.anyRequest().authenticated())
 
 				.httpBasic(Customizer.withDefaults())
